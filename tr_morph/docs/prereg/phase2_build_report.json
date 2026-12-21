@@ -1,0 +1,79 @@
+{
+ "seed": 2027,
+ "g1_real_validity": {
+  "UU": {
+   "tried": 1500,
+   "kept": 1054
+  },
+  "YU": {
+   "tried": 1500,
+   "kept": 1068
+  },
+  "SB": {
+   "tried": 1500,
+   "kept": 1082
+  },
+  "YM": {
+   "tried": 1500,
+   "kept": 701
+  },
+  "KH": {
+   "tried": 1500,
+   "kept": 1005
+  },
+  "UD": {
+   "tried": 380,
+   "kept": 144
+  },
+  "ES": {
+   "tried": 1500,
+   "kept": 724
+  }
+ },
+ "g2_real_validity": {
+  "tried": 1500,
+  "kept": 1074
+ },
+ "pilot_nonce_wrong_dropped": 0,
+ "pilot_g1": {
+  "UU/real": 10,
+  "YU/real": 10,
+  "SB/real": 10,
+  "YM/real": 10,
+  "KH/real": 10,
+  "UD/real": 20,
+  "ES/real": 10,
+  "UU/nonce": 10,
+  "YU/nonce": 10,
+  "SB/nonce": 10,
+  "YM/nonce": 10,
+  "KH/nonce": 10,
+  "ES/nonce": 10
+ },
+ "pilot_g2": {
+  "real": 20,
+  "nonce": 20
+ },
+ "pilot_families": 134,
+ "main_nonce_wrong_dropped": 0,
+ "main_g1": {
+  "UU/real": 75,
+  "YU/real": 75,
+  "SB/real": 75,
+  "YM/real": 75,
+  "KH/real": 75,
+  "UD/real": 124,
+  "ES/real": 75,
+  "UU/nonce": 75,
+  "YU/nonce": 75,
+  "SB/nonce": 75,
+  "YM/nonce": 75,
+  "KH/nonce": 75,
+  "ES/nonce": 75
+ },
+ "main_g2": {
+  "real": 150,
+  "nonce": 150
+ },
+ "main_families": 974
+}

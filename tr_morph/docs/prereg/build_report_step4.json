@@ -1,0 +1,68 @@
+{
+ "seed": 2026,
+ "freq_total_tokens": 129908729,
+ "roots_sampled": 600,
+ "roots_monomorphemic": 375,
+ "layer_a_validity": {
+  "vowel_harmony": {
+   "tried": 2632,
+   "kept": 2622,
+   "rate": 0.9962
+  },
+  "inflectional": {
+   "tried": 3440,
+   "kept": 3426,
+   "rate": 0.9959
+  },
+  "derivational": {
+   "tried": 3086,
+   "kept": 3079,
+   "rate": 0.9977
+  },
+  "morphophonemic": {
+   "tried": 2553,
+   "kept": 2485,
+   "rate": 0.9734
+  },
+  "complex_chain": {
+   "tried": 3201,
+   "kept": 3159,
+   "rate": 0.9869
+  }
+ },
+ "layer_b": {
+  "low_tried": 1500,
+  "low_kept": 1097,
+  "control_tried": 3000,
+  "control_kept": 421
+ },
+ "pilot_counts": {
+  "complex_chain": 30,
+  "vowel_harmony": 25,
+  "inflectional": 30,
+  "derivational": 30,
+  "morphophonemic": 25,
+  "nonce": 25,
+  "low_frequency": 20,
+  "control": 15
+ },
+ "pilot_families": 78,
+ "main_counts": {
+  "inflectional": 300,
+  "complex_chain": 300,
+  "vowel_harmony": 250,
+  "derivational": 300,
+  "morphophonemic": 250,
+  "nonce": 250,
+  "low_frequency": 200,
+  "control": 150
+ },
+ "main_families": 770,
+ "layer_c_counts": {
+  "control": 45,
+  "derivational": 90,
+  "inflectional": 45,
+  "complex_chain": 90
+ },
+ "layer_c_families": 189
+}

@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tr_morph_v1.schema.json",
+  "title": "TR-MORPH v1 veri seti (pilot ve ana set)",
+  "description": "TASLAK, onaylanmadı. Sınır ofsetleri NFC kod noktası cinsindendir; METRIC_DEFINITIONS.md §1.",
+  "type": "object",
+  "required": [
+    "dataset",
+    "version",
+    "split",
+    "guideline_version",
+    "created_at",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {
+      "const": "tr_morph"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v1(\\.[0-9]+)?$"
+    },
+    "split": {
+      "enum": [
+        "pilot",
+        "main"
+      ]
+    },
+    "guideline_version": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "sha256_note": {
+      "type": "string",
+      "description": "Dondurulan dosyanın SHA-256'sı ayrıca PREREGISTRATION.md'de tutulur."
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "$defs": {
+    "offsets": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "uniqueItems": true,
+      "description": "Sözcük içi sınırlar, artan sırada; 0 ve uzunluk dahil değil."
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_id",
+        "surface_form",
+        "lemma",
+        "family_id",
+        "morphemes",
+        "surface_boundary_offsets",
+        "root_surface_length",
+        "morphological_features",
+        "category",
+        "difficulty",
+        "frequency",
+        "frequency_source",
+        "reference_source",
+        "annotation_status",
+        "ambiguity",
+        "alternative_valid_segmentations",
+        "gold_tier"
+      ],
+      "properties": {
+        "sample_id": {
+          "type": "string",
+          "pattern": "^trm-[a-z]+-[0-9]{4}$"
+        },
+        "surface_form": {
+          "type": "string",
+          "minLength": 1,
+          "description": "NFC, küçük harf (Türkçe kuralıyla)."
+        },
+        "lemma": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family_id": {
+          "type": "string",
+          "description": "Aynı kökten sözcükler aynı değeri taşır; istatistik birimi."
+        },
+        "morphemes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "surface",
+              "type"
+            ],
+            "properties": {
+              "surface": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "enum": [
+                  "root",
+                  "inflectional",
+                  "derivational",
+                  "buffer",
+                  "compound_part"
+                ]
+              },
+              "canonical": {
+                "type": "string",
+                "description": "Ekin arketip biçimi, ör. -lAr, -DA."
+              },
+              "gloss": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Birleşimi surface_form'a eşit olmalı (doğrulama betiği kontrol eder)."
+        },
+        "surface_boundary_offsets": {
+          "$ref": "#/$defs/offsets"
+        },
+        "root_surface_length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "morphological_features": {
+          "type": "string",
+          "description": "UD FEATS biçimi, ör. Case=Abl|Number=Plur|Person[psor]=1."
+        },
+        "category": {
+          "enum": [
+            "inflectional",
+            "derivational",
+            "complex_chain",
+            "vowel_harmony",
+            "morphophonemic",
+            "nonce",
+            "low_frequency",
+            "control",
+            "compound"
+          ]
+        },
+        "secondary_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ],
+          "description": "Kural: morfem sayısı ve ses değişimi sayısından türetilir (RESEARCH_DESIGN.md §4)."
+        },
+        "n_morphemes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "frequency": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Milyonda; derlemde yoksa 0, ölçülmediyse null."
+        },
+        "frequency_band": {
+          "enum": [
+            "high",
+            "mid",
+            "low",
+            "absent"
+          ]
+        },
+        "frequency_source": {
+          "type": "string"
+        },
+        "reference_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "origin"
+          ],
+          "properties": {
+            "origin": {
+              "enum": [
+                "ud_boun",
+                "ud_kenet",
+                "ud_penn",
+                "ud_atis",
+                "ud_tourism",
+                "ud_framenet",
+                "trmor2018",
+                "constructed",
+                "nonce_generator",
+                "ecerkmen_270"
+              ]
+            },
+            "license": {
+              "type": "string"
+            },
+            "trmorph_segmentation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "zemberek_segmentation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "analyzers_agree": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "nonce_pair_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Uydurma sözcüğün yapı eşi gerçek sözcük (ve tersi)."
+        },
+        "annotation_status": {
+          "enum": [
+            "constructed",
+            "analyzers_agree",
+            "human_external",
+            "spot_checked",
+            "rejected"
+          ]
+        },
+        "annotators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Yalnız katman C veya isteğe bağlı kontrol için; takma ad, kişisel veri yok."
+        },
+        "blind_subset": {
+          "type": "boolean",
+          "description": "Kullanılmıyor (etiketlemesiz tasarım); geriye uyumluluk için."
+        },
+        "adjudication_note": {
+          "type": "string"
+        },
+        "ambiguity": {
+          "type": "boolean"
+        },
+        "lexicalized": {
+          "type": "boolean"
+        },
+        "alternative_valid_segmentations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "offsets",
+              "reason"
+            ],
+            "properties": {
+              "offsets": {
+                "$ref": "#/$defs/offsets"
+              },
+              "reason": {
+                "enum": [
+                  "buffer_attachment",
+                  "structural_ambiguity",
+                  "lexicalization",
+                  "other"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "gold_tier": {
+          "enum": [
+            "A_constructed",
+            "B_analyzer_agreement",
+            "C_human"
+          ],
+          "description": "EXPERIMENT_PROTOCOL.md §4; sonuçlar katman başına ayrı raporlanır."
+        }
+      }
+    }
+  }
+}
