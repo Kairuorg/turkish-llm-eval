@@ -21,6 +21,10 @@ Bulguların özeti `TECHNICAL_NOTE.md`'de. Bu dosya belgelerin okuma sırasını
 - `schema/tr_morph_v1.schema.json`: Veri seti şeması.
 
 **Paylaşım kopyası hakkında.**
+- Bazı belgelerin başında "TASLAK, onaylanmadı" ya da "TASLAK, onay bekliyor" yazıyor. Bu,
+  belgenin yazıldığı anın durumudur. `RESEARCH_DESIGN.md`, `METRIC_DEFINITIONS.md`,
+  `EXPERIMENT_PROTOCOL.md`, `DATASET_SOURCES.md` ve şema 2026-12-15'te, `PHASE2_PROTOCOL.md`
+  2026-12-20'de onaylandı (Ek 1). Ön kayıttaki hash'ler değişmesin diye başlıklar düzeltilmedi.
 - Belgeler iç kayıtların kopyasıdır. Sunucu yolları (`DATA/`, `REPORTS/` olarak), iç servis ve
   imaj adları genelleştirildi. Sayılar, eşikler ve kararlar değişmedi.
 - "Kullanıcı" çalışmayı yöneten proje sorumlusunu, "Claude" analizde kullanılan yapay zekâ
