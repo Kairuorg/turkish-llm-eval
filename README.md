@@ -1,8 +1,5 @@
 # Türkçe yerel dil modeli değerlendirmesi: Bilge-9B-base ve Qwen3-8B-Base
 
-> **TASLAK, yayımlanmadı.** Bu depo yerel bir paylaşım taslağıdır. Yayımlama kararı proje
-> sorumlusuna ve kuruma aittir.
-
 English summary: `README.en.md`.
 
 İki açık ağırlıklı temel (base) modeli, Bilge-9B-base ve Qwen3-8B-Base'i CPU üzerinde
@@ -56,7 +53,7 @@ Model ağırlıkları bu depoda yok. Lisans koşulları için modellerin kendi k
 - **Ham çıktılar.** Satır düzeyi puanlar ve logit dökümleri depoda yok, yalnız toplu sonuçlar var
   (`tr_morph/docs/main/`).
 - **Kimlik (öz-tanımlama) sonuçları.** Kural tabanlı etiketlerin insan uyumu (Cohen κ) henüz
-  ölçülmedi. Bu yüzden bu taslağa alınmadı.
+  ölçülmedi. Bu yüzden bu depoya alınmadı.
 - **Sunucuya ve kuruma özgü ayrıntılar.** Dosya yolları, iç servis adları, donanım ayrıntıları ve
   iç depo geçmişi çıkarıldı. Belgelerdeki kısa commit kimlikleri (ör. `32a888f`) iç depoya
   işaret eder; bu depoda karşılıkları yok.

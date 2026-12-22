@@ -1,6 +1,6 @@
 # Evaluating Turkish open-weight base models on CPU: Bilge-9B-base and Qwen3-8B-Base
 
-> **DRAFT, not published.** Full documentation is in Turkish (`README.md`, `*/TECHNICAL_NOTE.md`,
+> Full documentation is in Turkish (`README.md`, `*/TECHNICAL_NOTE.md`,
 > `tr_morph/docs/`). This page is a short English summary.
 
 Models: Bilge-9B-base (`80a1afc`) and Qwen3-8B-Base (`49e3418`). All measurements were made on a
