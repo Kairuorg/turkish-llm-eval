@@ -54,6 +54,19 @@ Both phases were pre-registered. Phase 1 and Phase 2 scores are never combined i
 - **The ranking depends on the measurement choice.** It flips under per-token normalisation and
   under a bare-word frame. This is why the primary endpoint was fixed in advance.
 
+## 3. TR-60 v2: Turkish competency test (`tr60/`, summary only)
+
+- A closed, single-author pilot set: 60 items, 10 in each of six categories. Item texts are not
+  included.
+- **Bilge 55/60, Qwen3 51/60** (Wilson 95% CI [0.82, 0.96] and [0.74, 0.92]). The largest gap is
+  on idioms and cultural context (9/10 vs 6/10). Intervals overlap; no claim of overall
+  superiority.
+- 29 items scored by option log-likelihood (HF, BF16 body + FP32 head; full FP32 rerun), 31 by
+  greedy completion (llama.cpp BF16 GGUF).
+- Deviation decided before Qwen3's data was seen: Qwen3's BF16 self-test exceeded its 0.05 nat
+  tolerance (0.0765) while the FP32 self-test passed, so Qwen3's log-likelihood results come from
+  the full FP32 run only.
+
 ## Limitations
 
 - Single hardware setup, two model revisions, small prompt sets (39 prompts for lm_head).

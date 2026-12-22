@@ -6,7 +6,7 @@
 English summary: `README.en.md`.
 
 İki açık ağırlıklı temel (base) modeli, Bilge-9B-base ve Qwen3-8B-Base'i CPU üzerinde
-karşılaştıran iki çalışmanın yöntemi, kodu ve özet sonuçları:
+karşılaştıran çalışmaların yöntemi, kodu ve özet sonuçları:
 
 1. **Çıkış katmanı (lm_head) hassasiyeti ve çıkarım sadakati** (`lmhead/`).
    - Bilge'nin logitleri ~212 birimlik ortak bir kayma taşıyor.
@@ -18,6 +18,9 @@ karşılaştıran iki çalışmanın yöntemi, kodu ve özet sonuçları:
    - Faz 2: modelin minimal çiftlerde kurala uygun biçimi tercih edip etmediği.
    - Önceden kaydedilmiş protokol izlendi. Birincil uç noktalarda iki model arasında fark yok,
      ama hata profilleri farklı.
+3. **TR-60 v2: Türkçe yetkinlik testi** (`tr60/`, yalnız özet sonuçlar; set kapalı).
+   - Bilge 55/60, Qwen3 51/60. Fark en çok deyimlerde; 60 maddelik pilot set üstünlük
+     iddiasına yetmez.
 
 ## Başlarken
 
@@ -26,6 +29,7 @@ karşılaştıran iki çalışmanın yöntemi, kodu ve özet sonuçları:
 | lm_head bulgusunun kısa özeti | `lmhead/TECHNICAL_NOTE.md` |
 | TR-MORPH v1'in kısa özeti | `tr_morph/TECHNICAL_NOTE.md` |
 | TR-MORPH tam yöntem ve sonuçlar | `tr_morph/docs/` (okuma sırası `tr_morph/README.md`'de) |
+| TR-60 v2 özet sonuçları | `tr60/README.md`, `tr60/tr60_v2_summary.json` |
 | Kod | `lmhead/scripts/`, `tr_morph/scripts/` |
 
 ## Modeller
@@ -42,7 +46,7 @@ Model ağırlıkları bu depoda yok. Lisans koşulları için modellerin kendi k
 - **Değerlendirme setleri.**
   - lm_head çalışmasının 39 promptluk doğrulama seti ve Türkçe yetkinlik seti (TR-60) kapalı.
     Açılırlarsa sonraki modellerin eğitim verisine sızabilir ve test olarak işe yaramaz hale
-    gelirler.
+    gelirler. TR-60 v2'nin yalnız toplu sonuçları `tr60/`'da.
   - TR-MORPH'un donmuş setleri dosya olarak dağıtılmıyor. Ancak üretici kod depoda ve setler
     açık kaynaklardan (Vikipedi dökümü, UD ağaç bankaları, Zemberek, TRmorph) deterministik
     olarak yeniden üretilebiliyor. Bu bilinçli bir tercih: ön kayıtlı bir çalışmada yeniden
