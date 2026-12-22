@@ -16,9 +16,9 @@ Parts (in this order, all written to one JSONL; nothing is deleted or re-labelle
            hits all heads equally. TTFT = prefill + first head + argmax.
 
 Usage (offline CPU container, torch + transformers):
-    python3 hf_head_perf.py --hf /m/hf/X --ref-npz /m/reports/x_hf_fp32_logits_v2.npz \
-        --texts /suites/perf_texts_tr.json --reps kisa=3,orta=3,uzun=0 --n-predict 64 \
-        --threads 6 --out /m/reports/lmhead_annex/hf_bilge.jsonl
+    python3 hf_head_perf.py --hf MODEL_DIR --ref-npz ref_fp32_logits.npz \
+        --texts perf_texts.json --reps kisa=3,orta=3,uzun=0 --n-predict 64 \
+        --threads 6 --out hf_head_perf.jsonl
 """
 
 from __future__ import annotations
@@ -175,7 +175,7 @@ def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--hf", required=True)
     a.add_argument("--ref-npz", required=True)
-    a.add_argument("--texts", default="/suites/perf_texts_tr.json")
+    a.add_argument("--texts", required=True)
     a.add_argument("--reps", default="kisa=3,orta=3,uzun=0", help="requests per bin (texts cycled)")
     a.add_argument("--n-predict", type=int, default=64)
     a.add_argument("--micro-reps", type=int, default=50)

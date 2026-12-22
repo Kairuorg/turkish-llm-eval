@@ -8,7 +8,7 @@ in FP32. Start token (Ek 2 #4): the tokenizer's own special prefix, else <|endof
 Output: JSONL; first line {"meta": ...}; then one row per scored sentence or completion.
 
 Usage:
-    python3 phase2_score.py --hf /m/hf/X --data /d/phase2_pilot.json --out /o/rows.jsonl \
+    python3 phase2_score.py --hf MODEL_DIR --data phase2_pilot.json --out rows.jsonl \
         [--dtype bf16|fp32] [--threads 6] [--g1-limit N] [--skip-g2] [--rerun 20]
 """
 

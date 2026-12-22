@@ -17,8 +17,8 @@ Per pass and prompt: last-position hidden state for every hidden_states entry
 channel of max|h| (massive-activation check), and last-position logits.
 
 Usage (offline CPU container, torch + transformers):
-    python3 hf_precision.py --hf /m/hf/X --prompts /suites/logit_validation.json \
-        --ids s01,s02,... --threads 6 --out /m/reports/q/hfprec_bilge.json
+    python3 hf_precision.py --hf MODEL_DIR --prompts prompts.json \
+        --ids s01,s02,... --threads 6 --out hfprec.json
 """
 
 from __future__ import annotations

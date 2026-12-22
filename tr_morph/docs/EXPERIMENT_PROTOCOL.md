@@ -204,7 +204,8 @@ Pilot sonuçları raporlanır ama ana sonuç sayılmaz. Pilot sözcükleri ana s
   ve kural dışı biçim (`evlerde` / `*evlarde`, `kitabı` / `*kitapı`, `gelmeyecek` /
   `*gelmiyecek`). Ölçü: doğru biçimin toplam log-olasılığı yanlışınkinden yüksek mi. İki biçimin
   token sayısı farklı olabilir; karşılaştırma model içinde ve toplam olasılıkla yapılır,
-  normalizasyon ayrıca raporlanır (`docs/local_models/TR60_LL_NORMALIZATION.md` deneyimi).
+  normalizasyon ayrıca raporlanır (kapalı TR-60 setindeki önceki normalizasyon deneyimine dayanır;
+  o not yayımlanmadı).
 - **Yöntem 2, few-shot tamamlama:** Paradigma tablosu örnekleri + hedef hücre; açgözlü
   tamamlama, tam eşleşme.
 - **Uydurma köklerle** (Faz 1 ile aynı üretim kuralları) ezberden ayrıştırma.

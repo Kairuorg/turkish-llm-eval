@@ -65,8 +65,8 @@ geri kalan her şey aynıdır.
   - Ünlü uyumu ihlalinde yalnız son uyumlu ekin ünlüsü değişir; sonraki ek yoksa ihlal
     zincirde yayılmaz. Böylece iki biçim tek konumda ayrılır.
   - Doğru biçimin LL'si büyükse 1 puan, eşitse 0,5, küçükse 0.
-  - Ham LL'nin seçilme gerekçesi `TR60_LL_NORMALIZATION.md` §4: minimal çiftlerde uzunluk eşit
-    ya da 1–2 bayt farklıdır.
+  - Ham LL'nin seçilme gerekçesi: minimal çiftlerde uzunluk eşit ya da 1–2 bayt farklıdır
+    (kapalı TR-60 setindeki yayımlanmamış normalizasyon notuna dayanır).
   - İkincil skorlar (karar için kullanılmaz): UTF-8 bayt başına LL ve token başına LL.
   - Her madde için LL farkı (marj) da saklanır.
 

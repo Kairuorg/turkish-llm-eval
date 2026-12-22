@@ -6,7 +6,7 @@ Words = whitespace-separated units; chars = Unicode code points.
 
 Usage:
     python3 tokenizer_compare.py --dataset tokenizer_bilingual.json \
-        --tok bilge=/m/hf/Bilge-9B-base@80a1afc --tok qwen3=/m/hf/Qwen3-8B-Base@49e3418 \
+        --tok bilge=BILGE_MODEL_DIR --tok qwen3=QWEN3_MODEL_DIR \
         --out-json report.json --out-md report.md
 """
 

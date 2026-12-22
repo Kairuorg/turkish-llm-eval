@@ -24,8 +24,9 @@ uyumludur? Bu uyum, sözcük sıklığı ve karakter dizisi sıklığı kontrol 
 
 ## 2. Başlangıç noktası (mevcut veri)
 
-- `docs/local_models/tokenizer_bilge_vs_qwen3.md`: 100 TR/EN cümle çifti. Bilge TR'de %45,7,
-  EN'de %4,3 daha az token kullanıyor; TR token/kelime 1,59 / 2,93.
+- Ön tokenizer karşılaştırması (`lmhead/scripts/tokenizer_compare.py`; cümle seti yayımlanmadı):
+  100 TR/EN cümle çifti. Bilge TR'de %45,7, EN'de %4,3 daha az token kullanıyor; TR token/kelime
+  1,59 / 2,93.
 - Seçilmiş örnekler iki farklı profil düşündürüyor, ama **ölçülmedi**:
   - Bilge kökü çoğu zaman doğru ayırıp ek zincirini tek token tutuyor
     (`Gel · emeyeceklerini`).

@@ -1,6 +1,6 @@
 """H2: isolate the output-layer (lm_head) contribution to HF BF16 logit deviation.
 
-Design: docs/local_models/LMHEAD_ISOLATION_DESIGN.md (approved 2026-12-13). One model load:
+Design: LMHEAD_ISOLATION_DESIGN.md (internal, unpublished; approved 2026-12-13). One model load:
 an FP32 body pass and a BF16 body pass give the final post-norm hidden states (all positions);
 the output layer is then recomputed OFFLINE in variants that change one factor at a time.
 
@@ -17,8 +17,8 @@ the output layer is then recomputed OFFLINE in variants that change one factor a
     V9  torch bf16 F.linear(h16, bf16(W))                 HF BF16 end to end (consistency)
 
 Usage (offline CPU container, torch + transformers):
-    python3 lmhead_isolate.py --hf /m/hf/X --prompts /suites/logit_validation.json \
-        --threads 6 --out /m/reports/q/h2_bilge.json
+    python3 lmhead_isolate.py --hf MODEL_DIR --prompts prompts.json \
+        --threads 6 --out h2.json
 """
 
 from __future__ import annotations
